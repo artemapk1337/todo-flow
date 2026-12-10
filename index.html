@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TO-DO — список задач с фильтрами, редактированием и сохранением в браузере.">
+  <meta name="theme-color" content="#f1ebdf">
+  <title>TO-DO — список задач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К задачам</a>
+
+  <div class="page">
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a class="brand" href="#main">
+          <span class="brand__mark" aria-hidden="true">✓</span>
+          <span class="brand__text">to-do</span>
+        </a>
+        <p class="app-header__date" id="today-date"></p>
+      </div>
+    </header>
+
+    <main id="main" class="app">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="kicker">одно дело за раз</p>
+        <h1 class="hero__title" id="hero-title">Список,<br>который не<br>давит</h1>
+        <p class="hero__lead">Добавьте задачу, отметьте сделанное и выдохните. Всё хранится только в вашем браузере.</p>
+      </section>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <h2 class="visually-hidden" id="workspace-title">Рабочая область задач</h2>
+
+        <form class="task-form" id="task-form" novalidate>
+          <label class="visually-hidden" for="task-input">Новая задача</label>
+          <input
+            class="task-input"
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="160"
+            placeholder="Что нужно сделать?"
+            autocomplete="off"
+          >
+          <button class="task-add" type="submit">Добавить</button>
+          <p class="task-error" id="form-error" role="alert" hidden></p>
+        </form>
+
+        <div class="progress-block">
+          <div class="progress-block__top">
+            <span id="counter">Задач нет</span>
+            <span id="percent">0%</span>
+          </div>
+          <div class="progress-block__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+            <span class="progress-block__bar" id="progress-bar"></span>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Фильтр задач">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">Все</button>
+            <button class="filter" type="button" data-filter="active" aria-pressed="false">Активные</button>
+            <button class="filter" type="button" data-filter="done" aria-pressed="false">Сделанные</button>
+          </div>
+          <button class="clear" type="button" id="clear-done" disabled>Очистить сделанные</button>
+        </div>
+
+        <ul class="tasks" id="tasks" aria-live="polite"></ul>
+
+        <div class="empty" id="empty">
+          <span class="empty__icon" aria-hidden="true">◌</span>
+          <p class="empty__text">Пока пусто. Добавьте первую задачу — и начнём.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Данные не уходят на сервер: только ваш браузер и `localStorage`.</p>
+      <a href="#main">Наверх ↑</a>
+    </footer>
+  </div>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task__check">
+        <input class="task__checkbox" type="checkbox">
+        <span class="task__box" aria-hidden="true"></span>
+        <span class="visually-hidden">Отметить выполненной</span>
+      </label>
+      <span class="task__text" tabindex="0"></span>
+      <div class="task__actions">
+        <button class="task__edit" type="button" aria-label="Редактировать задачу">✎</button>
+        <button class="task__delete" type="button" aria-label="Удалить задачу">×</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
